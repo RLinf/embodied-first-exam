@@ -1,49 +1,53 @@
 [project]
-name = "embodied-first-exam"
-version = "1.0.0-preview"
-description = "Embodied First Exam on Harbor: `harbor run --core|--all|--privileged|--standard|--realtime`, or `efe run`"
-readme = { content-type = "text/markdown", text = """
-# Embodied First Exam
-
-Code agents program robots in simulation: [embodied-first-exam.ai](https://www.embodied-first-exam.ai),
-[github.com/mll-lab-nu/embodied-first-exam](https://github.com/mll-lab-nu/embodied-first-exam).
-
-```bash
-# needs git and Docker with Compose; GPU tasks also need an NVIDIA GPU and the NVIDIA Container Toolkit
-uv tool install embodied-first-exam --with-executables-from harbor
-# your API keys: in the shell, or in a .env file in the working directory
-# the core set; the tasks are cloned on first use (a clone you run from, or $EFE_ROOT, is used instead)
-harbor run -d embodied-first-exam -a codex -m openai/gpt-6-astra
-```
-
-This installs Harbor 0.23.0 with the benchmark's flags on `harbor run` and the `efe` command. The tasks are not in
-the package: see the repository's README.
-""" }
+name = "rpent-robopaint"
+version = "0.1.0"
+description = "RoboPaint eai-standard/2.2 client and simulation server packaged for RPent"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.12,<3.15"   # Harbor's dependency fastuuid has no wheel for newer Pythons yet
-dependencies = ["harbor==0.23.0"]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "mani_skill==3.0.1",
+    "sapien==3.0.3",
+    "torch>=2.3.1",
+    "numpy<2",
+    "scipy==1.15.3",
+    "matplotlib==3.10.5",
+    "svgpathtools==1.8.0",
+    "imageio[ffmpeg]",
+    "pillow",
+    "requests",
+    "tqdm",
+]
 
 [project.urls]
 Homepage = "https://www.embodied-first-exam.ai"
-Repository = "https://github.com/mll-lab-nu/embodied-first-exam"
-
-[project.scripts]
-efe = "efe:main"
+Repository = "https://github.com/RLinf/embodied-first-exam"
 
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
-# The wheel: scripts/efe.py, efe_harbor_hook.py and efe-harbor.pth, nothing else (the tasks are found at run time,
-# scripts/efe.py find_root). An editable install (`uv tool install -e .`) puts scripts/ on the path instead.
 [tool.hatch.build.targets.wheel]
-only-include = ["scripts/efe.py", "scripts/efe_harbor_hook.py"]
-sources = ["scripts"]
-dev-mode-dirs = ["scripts"]
+only-include = []
 
 [tool.hatch.build.targets.wheel.force-include]
-"scripts/efe-harbor.pth" = "efe-harbor.pth"
+"embodied_first_exam/standard/rcb1.py" = "rcb1.py"
+"embodied_first_exam/standard/rcb_client.py" = "rcb_client.py"
+"embodied_first_exam/standard/rcb_limited.py" = "rcb_limited.py"
+"embodied_first_exam/benchmarks/robopaint/rcb_brush.py" = "rcb_brush.py"
+"embodied_first_exam/benchmarks/robopaint/rcb_brush_score.py" = "rcb_brush_score.py"
+"embodied_first_exam/benchmarks/robopaint/rcb_brush_strict.py" = "rcb_brush_strict.py"
+"embodied_first_exam/benchmarks/robopaint/sim/server.py" = "rpent_robopaint_server.py"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["scripts/efe.py", "scripts/efe_harbor_hook.py", "scripts/efe-harbor.pth", "LICENSE"]
+only-include = [
+    "LICENSE",
+    "pyproject.toml",
+    "embodied_first_exam/standard/rcb1.py",
+    "embodied_first_exam/standard/rcb_client.py",
+    "embodied_first_exam/standard/rcb_limited.py",
+    "embodied_first_exam/benchmarks/robopaint/rcb_brush.py",
+    "embodied_first_exam/benchmarks/robopaint/rcb_brush_score.py",
+    "embodied_first_exam/benchmarks/robopaint/rcb_brush_strict.py",
+    "embodied_first_exam/benchmarks/robopaint/sim/server.py",
+]

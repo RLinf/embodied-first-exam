@@ -1077,13 +1077,13 @@ def make_handler(svc: Service):
     return H
 
 
-def serve(svc: Service, port: int = 8000) -> None:
+def serve(svc: Service, port: int | None = None) -> None:
     """Check the spec, then serve forever (one request at a time, as every 2.x service)."""
     svc.spec.setdefault("on_service_error", ON_SERVICE_ERROR)
     if svc.episode is not None:
         svc.spec.setdefault("max_call_wall_s", svc.episode.max_call_wall_s)
     check_spec(svc.spec)
-    bind(port, make_handler(svc)).serve_forever()
+    bind(int(os.environ.get("RCB_PORT", "8000")) if port is None else port, make_handler(svc)).serve_forever()
 
 
 def bind(port: int, handler) -> HTTPServer:
