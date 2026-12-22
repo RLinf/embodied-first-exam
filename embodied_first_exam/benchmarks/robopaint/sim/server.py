@@ -28,7 +28,8 @@ from __future__ import annotations
 import importlib, json, math, os, signal, sys, threading, time, traceback
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_here = os.path.dirname(os.path.abspath(__file__))
+if _here not in sys.path: sys.path.insert(0, _here)
 import rcb_limited as L  # noqa: E402
 
 PROTOCOL = L.PROTOCOL
